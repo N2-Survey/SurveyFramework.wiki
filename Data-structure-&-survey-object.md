@@ -1,0 +1,1 @@
+Describe the data files necessary, their format and how the lime survey object is build from them
