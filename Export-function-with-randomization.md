@@ -1,1 +1,1 @@
-Describe how the data is exported with anonymity provided
+ Describe how to export the data with anonymity provided
