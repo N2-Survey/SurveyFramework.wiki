@@ -5,6 +5,9 @@ It contains **Simple Plots** for displaying the results of single questions and 
 ***
 **Simple Plots**
 
+[Describe simple plotting function and its mandatory and optional arguments here].
 
 ***
 **Comparison Plots**
+
+[Describe comparison plotting function and its mandatory and optional arguments here].
