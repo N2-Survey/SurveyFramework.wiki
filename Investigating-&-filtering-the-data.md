@@ -16,4 +16,13 @@ Get the answer options for a specific questions (here question "A6")
 
 **Investigate the survey responses**
 
+Display all survey responses  
+`s.responses`
+
+Display the responses to a single questions.
+`s.get_responses("A6",labels=True)`
+with the options:
+* `labels=True`: to see the labels for each answer and question and not just the code (False for only code)
+* `drop_other=True`: to drop the "Other" (often free text) option
+
 **Filtering the survey responses**
