@@ -9,9 +9,9 @@ They can be exported from limesurvey or will be provided by your survey coordina
 
 1. Define file paths and names:
 
-`input_path = "/home/lea/Documents/PhDNet/PhDSurvey2021/SurveyFramework/data/"`
-`xml_filename = "survey_structure_2021.xml"`
-`csv_filename = "dummy_data_2021_codeonly.csv"`
+`input_path = "/home/lea/Documents/PhDNet/PhDSurvey2021/SurveyFramework/data/"` \n
+`xml_filename = "survey_structure_2021.xml"` \n
+`csv_filename = "dummy_data_2021_codeonly.csv"` \n
 `output_path = "/home/lea/Documents/PhDNet/PhDSurvey2021/figures/"`
 
 2. Read in the survey structure via the xml file:
