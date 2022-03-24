@@ -1,11 +1,13 @@
-**Data files **
+**Data files**
 
 The data files needed are (example dummy files in https://github.com/N2-Survey/SurveyFramework/tree/main/data)
 * A xml file containing the survey structure. 
 * A csv file containing the survey responses exported by using the question codes and answer codes only. 
 They can be exported from limesurvey or will be provided by your survey coordinator.
 
-**Initialize Survey Object **
+**Initialize Survey Object**
+
+Here we will load our survey structure and responses into a survey object **s**
 
 1. Define file paths and names:
 
