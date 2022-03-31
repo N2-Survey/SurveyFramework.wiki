@@ -1,7 +1,8 @@
 Here is a summary of added calculations/transformations that have been applied to the data and are saved as new questions.
 For the structure part of the limesurvey object they will be automatically added during the initialization and will appear in `s.questions`
 The responses will only be calculated if requested by the used. They can be activated by defining a transformation dictionary added to the initialization steps described [here](https://github.com/N2-Survey/SurveyFramework/wiki/Data-structure-&-survey-object).  
-For example: If we want to add the Mental Health transformations, we have to define which question labels should be used for the calculations:
+  
+For example: If we want to add the Mental Health transformations, we have to define which question labels should be used for the calculations:  
 `dict_trafo = {"state_anxiety":"D1","trait_anxiety":"D2","depression":"D3"}`  
 `s.read_responses(input_path + csv_filename,dict_trafo)`
 
