@@ -27,7 +27,7 @@ Additionally, a classification in Mental Health levels is done converting the sc
 And saved as `state_anxiety_class", "trait_anxiety_class", depression_class"` in the limesurvey object.
 
 The dictionary entries for the dict_trafo should look like this, if e.g. question "D3" contains the questions related to depression and so forth...
-``dict_trafo = {"state_anxiety":"D1","trait_anxiety":"D2","depression":"D3"}`  `
+`dict_trafo = {"state_anxiety":"D1","trait_anxiety":"D2","depression":"D3"}`
 
 Explanation of the same calculations can be also found in our previous survey reports [3,4,5]
 
