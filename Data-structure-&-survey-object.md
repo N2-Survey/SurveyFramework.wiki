@@ -24,6 +24,8 @@ Here we will load our survey structure and responses into a survey object **s**
 
 `s.read_responses(input_path + csv_filename)`
 
+During this step different transformation can also be added to the framework as described [here](https://github.com/N2-Survey/SurveyFramework/wiki/Added-data-transformations)
+
 4. Define the output path
 
 `s.output_folder = output_path`
