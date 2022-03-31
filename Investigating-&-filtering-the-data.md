@@ -25,4 +25,19 @@ with the options:
 * `labels=True`: to see the labels for each answer and question and not just the code (False for only code)
 * `drop_other=True`: to drop the "Other" (often free text) option
 
+Check the question type:
+`s.get_question_type("A6")`
+We have 3 main question types (+free and numeric types): single-choice, multiple-choice and array
+
+Display the counts for a question:
+`s.count("A6")`
+with the options:
+* `labels=True`: to see the labels for each answer and question and not just the code (False for only code)
+* `add_totals=True` : To show the total responses for the question as well 
+* `percents=True` : To show percentage instead of counts
+
 **Filtering the survey responses**
+
+To select only people that answered "A1" on the question "A11" (use methods above to find question an answer codes)
+`s_filtered = s.query("A11 == 'A1'")`
+The s_filtered survey object can now be used with all functions in the same way as the s object.
