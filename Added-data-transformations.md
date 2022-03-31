@@ -1,8 +1,9 @@
 Here is a summary of added calculations/transformations that have been applied to the data and are saved as new questions.
 For the structure part of the limesurvey object they will be automatically added during the initialization and will appear in `s.questions`
-The responses will only be calculated if requested by the used. They can be activated by defining a transformation dictionary that is given to the framework during the initialization described [here](https://github.com/N2-Survey/SurveyFramework/wiki/Data-structure-&-survey-object):
-`dict_trafo = {"state_anxiety":"D1","trait_anxiety":"D2","depression":"D3"}  
-s.read_responses(input_path + csv_filename,dict_trafo)`
+The responses will only be calculated if requested by the used. They can be activated by defining a transformation dictionary added to the initialization steps described [here](https://github.com/N2-Survey/SurveyFramework/wiki/Data-structure-&-survey-object).  
+For example: If we want to add the Mental Health transformations, we have to define which question labels should be used for the calculations:
+`dict_trafo = {"state_anxiety":"D1","trait_anxiety":"D2","depression":"D3"}`  
+`s.read_responses(input_path + csv_filename,dict_trafo)`
 
 ***
 **Mental Health Scores and Classifications**
@@ -23,6 +24,9 @@ Additionally, a classification in Mental Health levels is done converting the sc
 * Depression: severe depression (20-24 points), moderately severe depression (15-19 points), moderate depression (10-14 points), mild depression (5-9 points), no to minimal depression (0-4 points)
 
 And saved as `state_anxiety_class", "trait_anxiety_class", depression_class"` in the limesurvey object.
+
+The dictionary entries for the dict_trafo should look like this, if e.g. question "D3" contains the questions related to depression and so forth...
+``dict_trafo = {"state_anxiety":"D1","trait_anxiety":"D2","depression":"D3"}`  `
 
 Explanation of the same calculations can be also found in our previous survey reports [3,4,5]
 
