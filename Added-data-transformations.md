@@ -3,8 +3,11 @@ For the structure part of the limesurvey object they will be automatically added
 The responses will only be calculated if requested by the used. They can be activated by defining a transformation dictionary added to the initialization steps described [here](https://github.com/N2-Survey/SurveyFramework/wiki/Data-structure-&-survey-object).  
   
 For example: If we want to add the Mental Health transformations, we have to define which question labels should be used for the calculations:  
-`dict_trafo = {"state_anxiety":"D1","trait_anxiety":"D2","depression":"D3"}`  
-`s.read_responses(input_path + csv_filename,dict_trafo)`
+`dict_trafo = {"state_anxiety":"D1", "trait_anxiety":"D2", "depression":"D3"}`  
+Similarly, we can add Supervision Rating transformations:  
+`dict_trafo = {"formal_supervision":"E7a", "direct_supervision":"E7b"}`  
+The requested transformations will be performed and are saved in the resulting limesurvey object:  
+`s.read_responses(input_path + csv_filename, dict_trafo)`
 
 ***
 **Mental Health Scores and Classifications**
@@ -17,17 +20,17 @@ Evaluated are
 * Depression: as the overall level of depressive symptoms
 
 For each of them the answers are transformed into scores as described in the references above and are summed up.
-There are then saved as Mental health scores in `"state_anxiety_score","trait_anxiety_score","depression_score"` in the limesurvey object.
+There are then saved as Mental health scores in `"state_anxiety_score", "trait_anxiety_score", "depression_score"` in the limesurvey object.
 
 Additionally, a classification in Mental Health levels is done converting the scores:
 
 * Anxiety: high anxiety (45-80 points), moderate anxiety (38-44 points), no or low anxiety (0-37 points)
 * Depression: severe depression (20-24 points), moderately severe depression (15-19 points), moderate depression (10-14 points), mild depression (5-9 points), no to minimal depression (0-4 points)
 
-And saved as `state_anxiety_class", "trait_anxiety_class", depression_class"` in the limesurvey object.
+And saved as `"state_anxiety_class", "trait_anxiety_class", "depression_class"` in the limesurvey object.
 
 The dictionary entries for the dict_trafo should look like this, if e.g. question "D3" contains the questions related to depression and so forth...
-`dict_trafo = {"state_anxiety":"D1","trait_anxiety":"D2","depression":"D3"}`
+`dict_trafo = {"state_anxiety":"D1", "trait_anxiety":"D2", "depression":"D3"}`
 
 Explanation of the same calculations can be also found in our previous survey reports [3,4,5]
 
@@ -41,6 +44,25 @@ Explanation of the same calculations can be also found in our previous survey re
 
 ***
 **Supervision Rating Scores**
+
+Two different supervision ratings can be calculated:
+* Formal supervision: supervision satisfaction by formal supervisor
+* Direct supervision: supervision satisfaction by direct supervisor
+
+Both options have one corresponding question (`E7a` and `E7b`) with multiple subquestions (e.g. `E7a_SQ001, ..., E7a_SQ013`).  
+Each subquestion is a single-choice question that can be answered with:  
+| Answer possibility | Fully agree | Rather agree | Neither agree nor disagree | Rather disagree | Fully disagree |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Answer rating | 5 | 4 | 3 | 2 | 1 |
+
+For each supervision score, the mean of the answer ratings (of all corresponding subquestions) is calculated and the result is rounded to the next integer.  
+The resulting supervision scores `"formal_supervision_score", "direct_supervision_score"` are saved in the limesurvey object.  
+These scores are also transformed to classes `"formal_supervision_class", "direct_supervision_class"` which are also saved in the limesurvey object.
+| Supervision score | 5 | 4 | 3 | 2 | 1 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Supervision class | A1: very satisfied | A2: rather satisfied | A3: neither satisfied nor dissatisfied | A4: rather dissatisfied | A5: very dissatisfied |
+
+The dictionary entries should look like this: `dict_trafo = {"formal_supervision":"E7a", "direct_supervision":"E7b"}`.
 
 
 ***
