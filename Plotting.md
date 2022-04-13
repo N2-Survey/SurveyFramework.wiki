@@ -36,11 +36,19 @@ with the options
 
 Implemented for: 
 - single-choice-single-choice-comparisons
-
 - multiple-choice-single-choice-comparisons
 
 `compare_with` is the only mandatory argument
 
 optional arguments:
+- `add_questions=['A6']`: add further questions to the plot that are compared with `compare_with`, have to be the same question type as the first question, so if 'A1' is a single-choice question, the entries in `add_questions` have to be single choice as well.
+- `bar_width` changes the width of the bars in the plot, standard is 0.8
+- `totalbar=True` will calculate and add a total bar to the comparison plot
+- `suppress_answers=['Yes','Male']` will filter out the given answers from the plot
+- `ignore_no_answer = False` will plot the bar of people who gave no answer, which is standard filtered out
+- `threshold_percentage = ` will remove the labels on bars that are lower percentage then given here
+- `bar_positions = [0,1.5,4,13]` will position the first four bars where specified and adjust the position of additional non-specified bars accordingly.
+- `legend_columns =` will change the number of columns of the legend: if set too high (so legend is broader then the plot) the plot might be pressed to the side and mushed to unrecognizable
+- `plot_title = True` or `plot_title = 'my own title'` will add the `question` as title or "my own title" as title of the plot
 
 [Describe comparison plotting function and its mandatory and optional arguments here].
