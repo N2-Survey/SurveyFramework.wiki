@@ -35,8 +35,9 @@ with the options
 `s.plot('A1', compare_with = 'A6')`
 
 Implemented for: 
-single-choice-single-choice-comparisons
-multiple-choice-single-choice-comparisons
+- single-choice-single-choice-comparisons
+
+- multiple-choice-single-choice-comparisons
 
 `compare_with` is the only mandatory argument
 
