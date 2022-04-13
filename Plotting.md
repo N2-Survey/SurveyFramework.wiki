@@ -32,6 +32,8 @@ with the options
 ***
 **Comparison Plots**
 
+To compare the answers of different questions with each other use:
+
 `s.plot('A1', compare_with = 'A6')`
 
 Implemented for: 
@@ -50,5 +52,13 @@ optional arguments:
 - `bar_positions = [0,1.5,4,13]` will position the first four bars where specified and adjust the position of additional non-specified bars accordingly.
 - `legend_columns =` will change the number of columns of the legend: if set too high (so legend is broader then the plot) the plot might be pressed to the side and mushed to unrecognizable
 - `plot_title = True` or `plot_title = 'my own title'` will add the `question` as title or "my own title" as title of the plot
-
-[Describe comparison plotting function and its mandatory and optional arguments here].
+- `plot_title_position = (x,y)` changes x and y position of the plot_title, if not given the position is calculated from the number of entries and columns of the legend so it does not interfere.
+- `save=True` or `save=myfilename.png` or `save=myfilename.pdf` saves the comparison plot either as question_label.png, or as myfilenam as a png or as myfilename as a pdf (for better scalability)
+- `fileformat = png` or `fileformat = pdf` changes format of the savefile, standard is png
+- `dpi =` change resolution of saved figure, only important for png, standard is same as figure while plotting
+- `answer_sequence = [...,...,...]` getting the answers in the right order (as they are in the `question`) made the inclusion of an `answer_sequence` variable necessary, which also can be used if you want to give the order of bars yourself, just add in a list with the answers as entries in the order you want
+- `legend_title = True` or `legend_title='my own legend title'` will add the `compare_with` question or "my own legend title" as title above the legend
+- `legend_sequence = [...,...,...]` change order of legend entries
+- `calculate_aspect_ratio = False` takes the aspect ratio from rc Parameters, standard is `calculate_aspect_ratio=Falseaspect` ratio is calculated from number of bars, `barwidth` and positioning of the bars
+- `maximum_length_x_axis_answers =` sets the maximum number of letters before x-axis entry gets a line break, standard is 20
+`show_zeros = False` will remove the broader lines that are plotted for 0% bars
