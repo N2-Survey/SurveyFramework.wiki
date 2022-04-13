@@ -32,4 +32,14 @@ with the options
 ***
 **Comparison Plots**
 
+`s.plot('A1', compare_with = 'A6')`
+
+Implemented for: 
+single-choice-single-choice-comparisons
+multiple-choice-single-choice-comparisons
+
+`compare_with` is the only mandatory argument
+
+optional arguments:
+
 [Describe comparison plotting function and its mandatory and optional arguments here].
