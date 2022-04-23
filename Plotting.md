@@ -25,9 +25,16 @@ To plot a single question use
 `s.plot('C3')`  
   
 with the options  
-* `save=True`: to save the figure with the default name of the question label. If a string is given, it will be used as a filename.
-* ...
-*
+* `save=True`: Whether to save the figure with the default name of the question label. If a string is given, it will be used as a filename. Default is True.
+* `theme`: Colour theme of the plot. For examples, see https://seaborn.pydata.org/generated/seaborn.set_theme.html.
+
+If multiple-choice question, specific options include:
+* `sort="descending"`: to sort the results in descending or ascending order. Default is "descending".
+* `display_title`: Whether to display title of the plot. Default is True.
+* `bar_thickness`: Thickness of the bars. Default is 1. 
+* `bar_spacing`: Spacing between the bars. Default is 1.2.
+* `display_threshold`: A threshold below or equal to which bars are hidden. Default is 0.
+* `wrap_text`: Whether to wrap text if it is too long to fit in a single line. Default is True.
 
 ***
 **Comparison Plots**
