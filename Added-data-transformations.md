@@ -20,6 +20,9 @@ Evaluated are
 * Depression: as the overall level of depressive symptoms
 
 For each of them the answers are transformed into scores as described in the references above and are summed up.
+One difference introduced to the earlier calculations is:
+Entries with at least half of the subquestions answered will be processes and the score will be scaled up based on how many subquestions are answered, e.g. score will be scaled by 8/5 if 5 out of 8 subquestions answered.
+
 There are then saved as Mental health scores in `"state_anxiety_score", "trait_anxiety_score", "depression_score"` in the limesurvey object.
 
 Additionally, a classification in Mental Health levels is done converting the scores:
