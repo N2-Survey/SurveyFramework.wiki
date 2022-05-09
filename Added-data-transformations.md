@@ -5,7 +5,7 @@ The responses will only be calculated if requested by the used. They can be acti
 For example: If we want to add the Mental Health transformations, we have to define which question labels should be used for the calculations:  
 `dict_trafo = {"state_anxiety":"D1", "trait_anxiety":"D2", "depression":"D3"}`  
 Similarly, we can add Supervision Rating transformations:  
-`dict_trafo = {"formal_supervision":"E7a", "direct_supervision":"E7b"}`  
+`dict_trafo = {"supervision":["E7a", "E7b"]}`  
 The requested transformations will be performed and are saved in the resulting limesurvey object:  
 `s.read_responses(input_path + csv_filename, dict_trafo)`
 
@@ -62,7 +62,7 @@ These scores are also transformed to classes `"formal_supervision_class", "direc
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Supervision class | A1: very satisfied | A2: rather satisfied | A3: neither satisfied nor dissatisfied | A4: rather dissatisfied | A5: very dissatisfied |
 
-The dictionary entries should look like this: `dict_trafo = {"formal_supervision":"E7a", "direct_supervision":"E7b"}`.
+The dictionary entries should look like this: `dict_trafo = {"supervision":["E7a", "E7b"]}`.
 
 
 ***
