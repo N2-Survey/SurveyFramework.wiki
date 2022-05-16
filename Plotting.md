@@ -69,3 +69,4 @@ optional arguments:
 - `calculate_aspect_ratio = False` takes the aspect ratio from rc Parameters, standard is `calculate_aspect_ratio=Falseaspect` ratio is calculated from number of bars, `barwidth` and positioning of the bars
 - `maximum_length_x_axis_answers =` sets the maximum number of letters before x-axis entry gets a line break, standard is 20
 `show_zeros = False` will remove the broader lines that are plotted for 0% bars
+- `bubbles=100` will change the bar plot to a bubbles plot with answers to `question` as x-Axis and answers to `compare_with` as y-Axis. bubble size modificator is changed by setting another value for `bubbles=`. Bubbles have size according to percentage on the bar-plot. Only works at the moment for multiple-choice-multiple-choice and multiple-choice-single-choice comparison.
