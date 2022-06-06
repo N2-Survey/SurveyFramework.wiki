@@ -41,3 +41,6 @@ with the options:
 To select only people that answered "A1" on the question "A11" (use methods above to find question an answer codes)
 `s_filtered = s.query("A11 == 'A1'")`
 The s_filtered survey object can now be used with all functions in the same way as the s object.
+
+To filter out the "No Answer" (nan values are converted to it) for a specific question (here for question "A11") use:
+`s_filtered = s.filter_na("A11")`
