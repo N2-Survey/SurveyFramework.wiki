@@ -49,7 +49,7 @@ Implemented for:
 
 `compare_with` is the only mandatory argument
 
-optional arguments:
+Optional arguments:
 - `add_questions=['A6']`: add further questions to the plot that are compared with `compare_with`, have to be the same question type as the first question, so if 'A1' is a single-choice question, the entries in `add_questions` have to be single choice as well.
 - `bar_width` changes the width of the bars in the plot, standard is 0.8
 - `totalbar=True` will calculate and add a total bar to the comparison plot
@@ -73,4 +73,49 @@ optional arguments:
 
 - `bubbles=100` will change the bar plot to a bubbles plot with answers to `question` as x-Axis and answers to `compare_with` as y-Axis. bubble size modificator is changed by setting another value for `bubbles=`. Bubbles have size according to percentage on the bar-plot. Only works at the moment for multiple-choice-multiple-choice and multiple-choice-single-choice comparison.
 ![multi_multi_2_bubbles](https://user-images.githubusercontent.com/60603101/168572366-1b423ab8-3c26-41be-829d-ddadb9669f8f.png)
+
+
+***
+**Numeric Comparison Plots**
+
+To filter and plot a numeric question ("B1b", "B2", "B3", "B4", "B10", "C4", "C8") with up to two single-choice questions.
+The numerical question can be filtered using a dictionary with keys as single-choice questions and values as the answers to these single-choice questions.
+
+Possible function calls for single comparison (performs filtering for each answer possibility separately):
+* `s.plot_numeric_comparison("B2", {"A6": "all"})`
+* `s.plot_numeric_comparison("B2", {"A6": ["A1", "A3"], "A7": ["A1", "A2"]})`
+
+Possible function calls for multiple comparisons (performs multiple filtering combining the answer possibilities from two questions):
+* `s.plot_numeric_comparison("B2", {"A6": ["A1", "A3"], "A7": ["A1", "A2"]}, simple_filtering=False)`
+
+`question`: mandatory, numeric question
+
+`questions_to_filter`: mandatory, dict with keys being single-choice questions
+
+Optional arguments:
+- `simple_filtering = True`: Perform simple filtering for each answer possibility separately. If False, `questions_to_filter` needs to have exactly two dict keys.
+- `valid_questions = None`: List of valid numeric questions for `question`. If None, use ["B1b", "B2", "B3", "B4", "B10", "C4", "C8"].
+- `display_title = True`: Display question as title in resulting plot.
+- `display_unfiltered_data = True`: Display distribution of total data (without filtering) as first topmost subplot.
+- `display_median = True`: Display median of the (total and filtered) distributions in each subplot.
+- `display_no_answer = True`: Hide invalid answers.
+- `display_percents = True`: Display percentages for each bar in each subplot.
+- `percent_threshold = 5`: Minimum percentage value to be displayed. Lower percentages will be hidden.
+- `fig_size_inches = None`: Size of the resulting figure in inches. If None, use default values that work well for all `valid_questions`.
+- `save = True`: Save the resulting figure, naming is the following: e.g. 'Numeric_simple_comparison_B2_with_A6.png', 'Numeric_multiple_comparison_B2_with_A6_A7.png'
+- `wrap_text = True`: Wrap title (55 characters) and label (20 characters) text.
+- `y_axis_max = None`: Maximum of y-axis either for all subplots (when `int` is passed) or for each subplot (when `array` with correct size is passed). If None, use 160% of maximum value of subplot.
+
+`s.theme["style"] = "white"`
+
+`s.theme["palette"] = "tab10"`
+
+`s.plot_numeric_comparison("B2", {"A6": "all"})`
+![Numeric_simple_comparison_B2_with_A6](https://user-images.githubusercontent.com/96238884/179578683-3b97cfc2-48da-4e00-ba4d-5b97b39fbc90.png)
+
+`s.plot_numeric_comparison("B2", {"A6": ["A1", "A3"], "A7": ["A1", "A2"]})`
+![Numeric_simple_comparison_B2_with_A6_A7](https://user-images.githubusercontent.com/96238884/179578893-08dc646e-2b80-4f90-b552-a42a0412cf92.png)
+
+`s.plot_numeric_comparison("B2", {"A6": ["A1", "A3"], "A7": ["A1", "A2"]}, simple_filtering=False)`
+![Numeric_multiple_comparison_B2_with_A6_A7](https://user-images.githubusercontent.com/96238884/179578897-8e1a6648-2dc1-4f13-8367-f5cb2b6b18ce.png)
 
