@@ -40,6 +40,12 @@ Explanation of the same calculations can be also found in our previous survey re
 ***
 **PhD Duration**
 
+We use the questions A8a, A8b, A9a and A9b to calculate the length of PhD duration. Responses that are "I don't know", "I don't want to answer this question" or "No Answer" in 'year' columns (A8b and A9b) are treated as missing values while the same responses in 'months' columns (A8a and A9a) are imputed as June (i.e. 06).
+
+Output of calculated PhD durations are saved in 3 formats, `"phd_duration_days", "phd_duration_months" and "phd_duration_years"`. Additionally, the output phd_duration_months is also binned in the following categories and saved in the format `"phd_duration_category"` for plotting: "<12 months", "13-24 months", "25-36 months", "37-48 months" and ">48 months".
+
+The dictionary entries for the dict_trafo should look like this, 
+`dict_trafo = {"duration":("A8a","A8b"),("A9a","A9b")}`
 
 ***
 **Overall Satisfaction Scores**
