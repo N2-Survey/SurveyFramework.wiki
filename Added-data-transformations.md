@@ -48,6 +48,22 @@ The dictionary entries for the dict_trafo should look like this,
 `dict_trafo = {"duration":("A8a","A8b"),("A9a","A9b")}`
 
 ***
+**Conversion of Range to Numerical**
+
+Several questions are answered with numeric ranges:
+| Question | B1b | B2 | B3 | B4 | B10 | C4 | C8 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Topic | time without pay | income | living costs | contract duration | vacation days | working hours | vacation days taken |
+| Variable | "noincome_duration" | "income_amount" | "costs_amount" | "contract_duration" | "holiday_amount" | "hours_amount" | "holidaytaken_amount" |
+
+For the calculation of statistical values (e.g. median), these ranges need to be converted to numerical values.
+For this purpose, the ranges are approximated by the mean of the corresponding range.
+
+The resulting numeric values are saved in the limesurvey object in corresponding variables (cf. Table above).
+
+The dictionary entries should look like this: `dict_trafo = {"range": ["B2", "B3", "B4", "B10", "C4", "C8"]}`.
+
+***
 **Overall Satisfaction Scores and Classifications**
 
 We use question `C1` to calculate a general satisfaction score summarizing different aspects (e.g. supervision, salary, vacation days, ...) of the work as a doctoral researcher. Each subquestion (e.g. `C1_SQ001`) is a single-choice question that can be answerwed with:
