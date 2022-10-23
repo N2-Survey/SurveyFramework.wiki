@@ -40,7 +40,7 @@ Explanation of the same calculations can be also found in our previous survey re
 ***
 **PhD Duration**
 
-We use the questions A8a, A8b, A9a and A9b to calculate the length of PhD duration. Responses that are "I don't know", "I don't want to answer this question" or "No Answer" in 'year' columns (A8b and A9b) are treated as missing values while the same responses in 'months' columns (A8a and A9a) are imputed as June (i.e. 06).
+We use the questions `A8a`, `A8b`, `A9a` and `A9b` to calculate the length of PhD duration. Responses that are "I don't know", "I don't want to answer this question" or "No Answer" in 'year' columns (A8b and A9b) are treated as missing values while the same responses in 'months' columns (A8a and A9a) are imputed as June (i.e. 06).
 
 Output of calculated PhD durations are saved in 3 formats, `"phd_duration_days", "phd_duration_months" and "phd_duration_years"`. Additionally, the output phd_duration_months is also binned in the following categories and saved in the format `"phd_duration_category"` for plotting: "<12 months", "13-24 months", "25-36 months", "37-48 months" and ">48 months".
 
@@ -50,21 +50,33 @@ The dictionary entries for the dict_trafo should look like this,
 ***
 **Overall Satisfaction Scores**
 
+We use question `C1` to calculate a general satisfaction score summarizing different aspects (e.g. supervision, salary, vacation days, ...) of the work as a doctoral researcher. Each subquestion (e.g. `C1_SQ001`) is a single-choice question that can be answerwed with:
+
+| Answer possibility | Very satisfied | Rather satisfied | Neither satisfied nor dissatisfied | Rather dissatisfied | Very dissatisfied |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Answer rating | 5 | 4 | 3 | 2 | 1 |
+
+The mean of the answer ratings (of all corresponding subquestions) is calculated and the result is rounded to the next integer. Responses including "I don't know", "I don't want to answer this question" or "No Answer" are ignored. The resulting score `"satisfaction_score"` and the class `"satisfaction_class"` are saved in the limesurvey object.  
+
+| Satisfaction score | 5 | 4 | 3 | 2 | 1 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Supervision class | A1: very satisfied | A2: rather satisfied | A3: neither satisfied nor dissatisfied | A4: rather dissatisfied | A5: very dissatisfied |
+
+The dictionary entries should look like this: `dict_trafo = {"satisfaction":"C1"}`.
 
 ***
 **Supervision Rating Scores**
 
-Two different supervision ratings can be calculated:
-* Formal supervision: supervision satisfaction by formal supervisor
-* Direct supervision: supervision satisfaction by direct supervisor
+We use questions `E7a` and `E7b` to calculate two different supervision satisfaction scores:
+* Formal supervision: supervision satisfaction by formal supervisor (`E7a`)
+* Direct supervision: supervision satisfaction by direct supervisor (`E7b`)
 
-Both options have one corresponding question (`E7a` and `E7b`) with multiple subquestions (e.g. `E7a_SQ001, ..., E7a_SQ013`).  
-Each subquestion is a single-choice question that can be answered with:  
+Both questions contain multiple single-choice subquestions (e.g. `E7a_SQ001, ..., E7a_SQ013`) that can be answered with:  
 | Answer possibility | Fully agree | Rather agree | Neither agree nor disagree | Rather disagree | Fully disagree |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Answer rating | 5 | 4 | 3 | 2 | 1 |
 
-For each supervision score, the mean of the answer ratings (of all corresponding subquestions) is calculated and the result is rounded to the next integer.  
+For each supervision score, the mean of the answer ratings (of all corresponding subquestions) is calculated and the result is rounded to the next integer. Responses including "I don't know", "I don't want to answer this question" or "No Answer" are ignored. 
 The resulting supervision scores `"formal_supervision_score", "direct_supervision_score"` are saved in the limesurvey object.  
 These scores are also transformed to classes `"formal_supervision_class", "direct_supervision_class"` which are also saved in the limesurvey object.
 | Supervision score | 5 | 4 | 3 | 2 | 1 |
