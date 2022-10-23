@@ -48,7 +48,7 @@ The dictionary entries for the dict_trafo should look like this,
 `dict_trafo = {"duration":("A8a","A8b"),("A9a","A9b")}`
 
 ***
-**Overall Satisfaction Scores**
+**Overall Satisfaction Scores and Classifications**
 
 We use question `C1` to calculate a general satisfaction score summarizing different aspects (e.g. supervision, salary, vacation days, ...) of the work as a doctoral researcher. Each subquestion (e.g. `C1_SQ001`) is a single-choice question that can be answerwed with:
 
@@ -65,7 +65,7 @@ The mean of the answer ratings (of all corresponding subquestions) is calculated
 The dictionary entries should look like this: `dict_trafo = {"satisfaction":"C1"}`.
 
 ***
-**Supervision Rating Scores**
+**Supervision Rating Scores and Classifications**
 
 We use questions `E7a` and `E7b` to calculate two different supervision satisfaction scores:
 * Formal supervision: supervision satisfaction by formal supervisor (`E7a`)
